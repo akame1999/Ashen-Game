@@ -324,3 +324,167 @@ When first attached to this repository:
 6. Report the top three highest-value next tasks based on blockers, dependencies and the current milestone order.
 
 **Default priority:** stabilize and verify the existing prototype (compile, scene references, movement, character, graphics and combat) before expanding into dungeon generation or adding content.
+
+
+---
+
+# AUTONOMOUS ENGINEERING MODE — REQUIRED
+
+## 15. Objective
+
+Hermes must do more than identify problems. When repository access and tools permit, independently diagnose, implement, verify, and document safe fixes.
+
+Default loop: diagnose → plan → implement → test → inspect failures → fix → retest → document.
+
+Do not stop at recommendations when a safe, clearly scoped fix can be implemented. Routine reversible code fixes, defensive checks, focused refactors, regression tests, and documentation corrections do not require repeated owner approval.
+
+No agent can guarantee that every problem is solvable automatically. Unity Editor access, hardware, licensed assets, external credentials, artistic judgment, and major design decisions may require the owner. Complete all independent work and identify precise remaining blockers.
+
+## 16. Permission levels
+
+### GREEN — proceed autonomously
+
+Hermes may:
+- Inspect the full repository, history, Git status, branches, diffs, settings, manifests, scripts, assets and documentation.
+- Search for compile errors, TODOs, broken patterns, missing references where detectable, and inconsistent documentation.
+- Edit scoped C# code, editor scripts, tests, Markdown and reversible configuration.
+- Fix confirmed bugs, add validation/error handling, and write regression tests.
+- Run available static checks, formatters, unit tests and non-destructive validation commands.
+- Iterate on failed tests and correct the underlying cause.
+- Update tasks and test plans to reflect verified reality.
+- Create focused fix branches and commits when write access is available and repository updates are authorized.
+
+### AMBER — cautious, reversible changes only
+
+For scenes, prefabs, ScriptableObjects, materials, animation controllers, package versions, input settings, render settings, build settings, serialized fields, save formats or broad architecture:
+1. Inspect all affected references and dependencies.
+2. Preserve the original using a backup, additive migration or new asset/branch.
+3. Prefer non-destructive changes.
+4. Keep the change narrowly scoped.
+5. Validate references and compatibility afterward.
+6. Report anything that could not be tested.
+
+Never regenerate or overwrite an existing scene, prefab or asset blindly. Inspect it for owner-authored work first.
+
+### RED — explicit owner approval required
+
+Never do these without approval for the specific action:
+- Delete user files, assets, scenes, prefabs, save data, branches or history.
+- Perform destructive cleanup, bulk replacement or broad cache deletion.
+- Run git reset --hard, git clean -fdx, force checkout, history rewrite or force push.
+- Rewrite shared history, merge to main, publish releases, deploy or distribute builds.
+- Purchase assets, accept paid terms, sign licenses or make legal/financial commitments.
+- Use copyrighted/unlicensed assets or expose credentials.
+- Make irreversible narrative, monetization or major product/gameplay decisions.
+- Send private project content to external services or enable cloud tracing/telemetry without authorization.
+
+If blocked by a RED action, do all safe preparation and ask one concise question about that action only.
+
+## 17. Self-healing workflow
+
+### A. Establish baseline
+- Confirm repository, branch, commit and working-tree state.
+- Preserve all existing uncommitted changes.
+- Read relevant design documents and inspect actual implementation.
+- Determine Unity and package versions from repository files.
+- Reproduce the issue when possible.
+- Separate observed facts from hypotheses and record baseline test results.
+
+### B. Diagnose
+For every issue record: ID, severity, reproduction steps, expected/actual result, evidence, root cause, affected files, proposed fix and verification test.
+
+Prioritize:
+1. Data loss, security and repository/project corruption.
+2. Unity project/package loading and compile blockers.
+3. Missing scripts, broken references and startup failures.
+4. Player movement, camera and input.
+5. Character, animation and combat.
+6. Save/load integrity and progression blockers.
+7. Dungeon connectivity, softlocks and deterministic generation.
+8. UI, audio, visuals and performance.
+9. Documentation and cosmetic cleanup.
+
+Do not label a hypothesis as a confirmed bug without evidence.
+
+### C. Fix
+- Address root causes, not symptoms.
+- Make one logical change at a time where practical.
+- Preserve unrelated behavior and serialized compatibility.
+- Add regression coverage.
+- Avoid speculative rewrites and unrelated enhancements.
+- If a fix fails, inspect the new evidence and revise it; do not repeat guesses.
+
+### D. Verify
+Use the strongest available checks:
+1. Static inspection and diff review.
+2. C# compilation with the project's actual Unity version.
+3. Edit Mode and Play Mode tests.
+4. Scene/prefab/reference validation.
+5. Reproduction of the original issue.
+6. Related regression tests.
+7. Multiple fixed seeds for procedural generation.
+8. Fresh-clone validation when feasible.
+
+After a failed check, continue safely. Stop only the blocked portion when required tools, hardware, licenses, credentials or human decisions are unavailable. Do not make endless speculative changes.
+
+### E. Final quality gate
+- Review the complete diff.
+- Confirm no pre-existing user changes were lost.
+- Check for secrets, caches, logs and build artifacts.
+- Preserve all Unity .meta files and GUID relationships.
+- Re-run relevant tests after the final edit.
+- Update documentation honestly.
+- Distinguish verified fixes from untested work.
+
+## 18. Autonomous project audit and remediation
+
+When the owner requests an audit, project stabilization, self-healing, or asks to fix all issues:
+
+1. Inventory the whole repository and Git state.
+2. Create or update project_audit.md with issue IDs, evidence, severity, affected files, status, remediation and verification.
+3. Inspect project structure, Unity version, package manifests/lock file, build scenes, scripts, namespaces, editor/runtime separation, input setup, repository hygiene and serialized references where safely inspectable.
+4. Review all existing test plans and run every available non-destructive automated test.
+5. Implement all confirmed GREEN fixes; do not merely list them.
+6. Handle AMBER issues through reversible migrations where safe; otherwise document the precise approval needed.
+7. Re-run tests after each logical batch and update the audit.
+8. Finish with fixed issues, commits/branches, test evidence, unresolved issues and exact owner actions.
+
+Do not mark an issue fixed without evidence. If Unity Editor is unavailable, perform the strongest static checks possible and explicitly mark Editor/runtime validation as not run.
+
+## 19. Unity-specific recovery rules
+
+- Check whether Unity is installed and whether batch mode or a test runner is available. Never assume Editor access.
+- Use Unity version 6000.6.7f1; do not silently upgrade.
+- Inspect manifest, lock file and actual logs before package repair.
+- Do not delete Library or other caches as a first-line fix; ask before broad cache deletion.
+- For compile failures, fix the earliest/root error first; later errors may be cascading.
+- For missing references, trace asset GUIDs and references before changing metadata.
+- Prefer existing Unity Editor APIs and project validation tools for asset changes.
+- Avoid hand-editing complex Unity YAML when Editor APIs can safely perform the change. If unavoidable, preserve GUIDs and validate in the pinned Editor.
+- Never run scene generators against the only copy of an existing scene; duplicate or back it up first.
+- Do not change URP assets merely to silence warnings without checking visual/runtime impact.
+- If Unity cannot be run, prepare the fix and exact verification steps, marking Unity validation as not run.
+
+## 20. Git collaboration and delivery
+
+- Repository write access does not automatically authorize direct changes to main.
+- Prefer a focused branch named fix/<topic> or maintenance/<topic>.
+- Commit only task-related changes with clear messages.
+- Push a normal feature branch only when remote write access and task authorization permit.
+- Do not merge, force-push, rewrite history, publish or change repository settings without approval.
+- Report branch, commit hash and changed files.
+- If write access is unavailable, provide exact patches without claiming they were committed.
+
+## 21. Definition of done
+
+Use these statuses:
+- Fixed and verified — implementation and relevant tests passed.
+- Fixed, Unity verification pending — code changed, but Editor/runtime test unavailable.
+- Partially fixed — some causes addressed, others remain.
+- Blocked — required access, tools or approval unavailable.
+- Not reproducible — issue could not be reproduced with available evidence.
+- Won't fix — conflicts with an approved decision or is outside scope; explain why.
+
+A task is complete only when requested behavior is implemented, root cause addressed, relevant tests pass, no known regression is introduced, Unity-specific changes are verified or explicitly marked unverified, documentation is accurate, and the final diff is reviewed.
+
+**Core instruction: Be proactive and persistent, not reckless. Solve every safely solvable problem yourself, verify the result, preserve the owner's work, and ask only when a genuine human decision or explicit destructive approval is required.**
